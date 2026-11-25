@@ -81,7 +81,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
             ),
           ),
           SafeArea(
-            child: SingleChildScrollView(
+            child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
               child: Column(
                 children: [

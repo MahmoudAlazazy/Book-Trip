@@ -38,7 +38,7 @@ class AuthShell extends StatelessWidget {
                         width: constraints.maxWidth * .9,
                         height: constraints.maxHeight * .82,
                         decoration: BoxDecoration(
-                          color: const Color(0xff102a3f),
+                          color: Colors.white,
                           border: Border.all(color: AppColors.teal, width: 2),
                           boxShadow: const [
                             BoxShadow(color: Color(0x99087f8c), blurRadius: 28),
@@ -48,7 +48,7 @@ class AuthShell extends StatelessWidget {
                         child: Row(
                           children: [
                             Expanded(
-                              flex: 4,
+                              flex: 7,
                               child: Container(
                                 color: const Color(0xfff8fafa),
                                 child: Padding(
@@ -58,17 +58,25 @@ class AuthShell extends StatelessWidget {
                                     28,
                                     18,
                                   ),
-                                  child: child,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.topCenter,
+                                    child: SizedBox(
+                                      width: 420,
+                                      height: 650,
+                                      child: child,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
                             Expanded(
-                              flex: 6,
+                              flex: 13,
                               child: ClipPath(
                                 clipper: _SlantedPanelClipper(),
                                 child: Container(
                                   padding: const EdgeInsets.fromLTRB(
-                                    70,
+                                    180,
                                     40,
                                     40,
                                     40,
@@ -126,9 +134,7 @@ class AuthShell extends StatelessWidget {
           return Container(
             color: Colors.white,
             alignment: Alignment.center,
-            child: SafeArea(
-              child: desktop ? content : SingleChildScrollView(child: content),
-            ),
+            child: SafeArea(child: content),
           );
         },
       ),

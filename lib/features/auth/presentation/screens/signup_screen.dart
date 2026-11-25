@@ -2,6 +2,7 @@ import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/localization/app_localizations.dart';
@@ -47,21 +48,21 @@ class _SignupScreenState extends State<SignupScreen> {
       body: AuthShell(
         title: context.tr('Welcome!'),
         message: context.tr(
-          "We're delighted to have you here. If you need any assistance, feel free to reach out.",
+          'Create your account and start exploring Egypt with memorable trips made simple by PharaTrip.',
         ),
         child: SafeArea(
-          child: SingleChildScrollView(
+          child: Padding(
             padding: EdgeInsets.fromLTRB(24, 8, 24, 24 + bottomInset),
             child: Column(
               children: [
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: IconButton(
-                    onPressed: () => context.pop(),
+                    onPressed: () => context.go(AppRoutes.login),
                     icon: const Icon(Icons.arrow_back_rounded, size: 28),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 24),
                 Text(
                   context.tr('Create Account'),
                   style: GoogleFonts.arefRuqaa(
@@ -78,7 +79,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     fontSize: 15,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 12),
                 TextField(
                   decoration: InputDecoration(
                     hintText: context.tr('Full Name'),
@@ -172,9 +173,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _SocialButton(icon: 'G'),
+                    _SocialButton(asset: 'assets/images/google_logo.svg'),
                     SizedBox(width: 12),
-                    _SocialButton(icon: '●'),
+                    _SocialButton(asset: 'assets/images/apple_logo.svg'),
                   ],
                 ),
                 const SizedBox(height: 18),
@@ -197,7 +198,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 150),
+                const SizedBox(height: 12),
               ],
             ),
           ),
@@ -226,8 +227,8 @@ class _OrDivider extends StatelessWidget {
 }
 
 class _SocialButton extends StatelessWidget {
-  const _SocialButton({required this.icon});
-  final String icon;
+  const _SocialButton({required this.asset});
+  final String asset;
   @override
   Widget build(BuildContext context) => SizedBox(
     width: 74,
@@ -235,10 +236,7 @@ class _SocialButton extends StatelessWidget {
     child: OutlinedButton(
       onPressed: () {},
       style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
-      child: Text(
-        icon,
-        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-      ),
+      child: SvgPicture.asset(asset, width: 22, height: 22),
     ),
   );
 }
