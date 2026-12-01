@@ -23,7 +23,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   String? _activeCategory;
   int? _flippedDistrictIndex;
   final ScrollController _districtScrollController = ScrollController();
-  
 
   @override
   void dispose() {
@@ -255,12 +254,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: MediaQuery.removePadding(
             context: context,
             removeTop: true,
-            child: ListView(
+            child: Column(
               children: [
                 _hero(context),
                 ResponsiveContent(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(2, 0, 2, 20),
+                    padding: const EdgeInsets.fromLTRB(2, 0, 2, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -329,29 +328,46 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ),
                           ),
                         ),
-                        Text(
-                          context.tr('District Explorer'),
-                          style: TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w800,
-                            color: text,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        _districts(context, text),
-                        const SizedBox(height: 25),
-                        Text(
-                          context.tr('Trending Now'),
-                          style: TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w800,
-                            color: text,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        _trending(context, text),
                       ],
                     ),
+                  ),
+                ),
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      ResponsiveContent(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(2, 0, 2, 20),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.tr('District Explorer'),
+                                style: TextStyle(
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w800,
+                                  color: text,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              _districts(context, text),
+                              const SizedBox(height: 25),
+                              Text(
+                                context.tr('Trending Now'),
+                                style: TextStyle(
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w800,
+                                  color: text,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              _trending(context, text),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

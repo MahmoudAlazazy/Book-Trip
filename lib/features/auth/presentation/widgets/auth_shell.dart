@@ -134,7 +134,9 @@ class AuthShell extends StatelessWidget {
           return Container(
             color: Colors.white,
             alignment: Alignment.center,
-            child: SafeArea(child: content),
+            child: SafeArea(
+              child: desktop ? content : SingleChildScrollView(child: content),
+            ),
           );
         },
       ),
