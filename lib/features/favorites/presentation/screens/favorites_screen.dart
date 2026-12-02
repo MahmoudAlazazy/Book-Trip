@@ -229,14 +229,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               const SizedBox(height: 12),
               ...[
                 (
-                  'assets/images/onboarding_bg_dahab.png',
+                  'assets/images/onboarding_bg_dahab.webp',
                   'Dream Destinations',
                   '5 Places',
                 ),
-                ('assets/images/pyramids_2.jpg', 'Hidden Gems', '7 Places'),
-                ('assets/images/red_sea.jpg', 'Weekend Getaways', '10 Places'),
+                ('assets/images/pyramids_2.webp', 'Hidden Gems', '7 Places'),
+                ('assets/images/red_sea.webp', 'Weekend Getaways', '10 Places'),
                 (
-                  'assets/images/onboarding_bg_temple.png',
+                  'assets/images/onboarding_bg_temple.webp',
                   'Trekking Bucket List',
                   '6 Places',
                 ),
@@ -278,8 +278,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               ),
               const SizedBox(height: 10),
               _horizontalCards(context, text, _recentlyViewedController, [
-                ('assets/images/onboarding_egypt_heritage.jpg', 'Luxor Valley'),
-                ('assets/images/siwa.jpg', 'Siwa Oasis'),
+                ('assets/images/onboarding_egypt_heritage.webp', 'Luxor Valley'),
+                ('assets/images/siwa.webp', 'Siwa Oasis'),
               ]),
               const SizedBox(height: 22),
               Text(
@@ -292,8 +292,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               ),
               const SizedBox(height: 10),
               _horizontalCards(context, text, _allSavedController, [
-                ('assets/images/red_sea.jpg', 'Red Sea Getaway'),
-                ('assets/images/onboarding_bg_temple.png', 'Luxor Valley'),
+                ('assets/images/red_sea.webp', 'Red Sea Getaway'),
+                ('assets/images/onboarding_bg_temple.webp', 'Luxor Valley'),
               ]),
             ],
           ),

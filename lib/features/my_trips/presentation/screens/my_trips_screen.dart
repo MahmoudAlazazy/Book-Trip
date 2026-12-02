@@ -159,7 +159,7 @@ class _UpcomingTripCard extends StatelessWidget {
     this.startDate,
     this.title = 'Giza Pyramids Tour',
     this.date = 'Sat, Nov 15, 2025',
-    this.image = 'assets/images/pyramids.jpg',
+    this.image = 'assets/images/pyramids.webp',
   });
   final String title;
   final String id;

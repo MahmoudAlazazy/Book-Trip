@@ -7,7 +7,7 @@ class TripCatalog {
   static const all = <Trip>[
     Trip(
       id: 'giza-pyramids',
-      image: 'assets/images/pyramids.jpg',
+      image: 'assets/images/pyramids.webp',
       title: 'Giza Pyramids Tour',
       location: 'Giza',
       duration: '1 Day',
@@ -16,7 +16,7 @@ class TripCatalog {
     ),
     Trip(
       id: 'dahab-adventure',
-      image: 'assets/images/dahab.jpg',
+      image: 'assets/images/dahab.webp',
       title: 'Dahab Adventure',
       location: 'Dahab',
       duration: '3 Days',
@@ -25,7 +25,7 @@ class TripCatalog {
     ),
     Trip(
       id: 'siwa-oasis',
-      image: 'assets/images/siwa.jpg',
+      image: 'assets/images/siwa.webp',
       title: 'Siwa Oasis Escape',
       location: 'Siwa',
       duration: '2 Days',
@@ -34,7 +34,7 @@ class TripCatalog {
     ),
     Trip(
       id: 'luxor-history',
-      image: 'assets/images/luxor.jpg',
+      image: 'assets/images/luxor.webp',
       title: 'Luxor History Tour',
       location: 'Luxor',
       duration: '2 Days',
@@ -43,7 +43,7 @@ class TripCatalog {
     ),
     Trip(
       id: 'red-sea-getaway',
-      image: 'assets/images/red_sea.jpg',
+      image: 'assets/images/red_sea.webp',
       title: 'Red Sea Getaway',
       location: 'Hurghada',
       duration: '4 Days',
@@ -59,9 +59,9 @@ class TripCatalog {
   static final detailsById = <String, TripDetails>{
     'giza-pyramids': const TripDetails(
       images: [
-        'assets/images/pyramids.jpg',
-        'assets/images/pyramids_2.jpg',
-        'assets/images/pyramids_3.jpg',
+        'assets/images/pyramids.webp',
+        'assets/images/pyramids_2.webp',
+        'assets/images/pyramids_3.webp',
       ],
       title: 'Giza Pyramids Tour',
       rating: '4.8',
@@ -77,9 +77,9 @@ class TripCatalog {
     ),
     'dahab-adventure': const TripDetails(
       images: [
-        'assets/images/dahab.jpg',
-        'assets/images/red_sea.jpg',
-        'assets/images/hurghada_2.jpg',
+        'assets/images/dahab.webp',
+        'assets/images/red_sea.webp',
+        'assets/images/hurghada_2.webp',
       ],
       title: 'Dahab Adventure',
       rating: '4.8',
@@ -95,9 +95,9 @@ class TripCatalog {
     ),
     'siwa-oasis': const TripDetails(
       images: [
-        'assets/images/siwa.jpg',
-        'assets/images/siwa_2.jpg',
-        'assets/images/siwa.jpg',
+        'assets/images/siwa.webp',
+        'assets/images/siwa_2.webp',
+        'assets/images/siwa.webp',
       ],
       title: 'Siwa Oasis Escape',
       rating: '4.9',
@@ -113,9 +113,9 @@ class TripCatalog {
     ),
     'luxor-history': const TripDetails(
       images: [
-        'assets/images/luxor.jpg',
-        'assets/images/karnak_2.jpg',
-        'assets/images/karnak_3.jpg',
+        'assets/images/luxor.webp',
+        'assets/images/karnak_2.webp',
+        'assets/images/karnak_3.webp',
       ],
       title: 'Luxor History Tour',
       rating: '4.7',
@@ -131,9 +131,9 @@ class TripCatalog {
     ),
     'red-sea-getaway': const TripDetails(
       images: [
-        'assets/images/red_sea.jpg',
-        'assets/images/hurghada_2.jpg',
-        'assets/images/dahab.jpg',
+        'assets/images/red_sea.webp',
+        'assets/images/hurghada_2.webp',
+        'assets/images/dahab.webp',
       ],
       title: 'Red Sea Getaway',
       rating: '4.8',

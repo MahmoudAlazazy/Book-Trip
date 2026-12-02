@@ -394,19 +394,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         clipBehavior: Clip.none,
         children: [
           Positioned(
-            left: -108,
+            left: 0,
             right: 0,
             top: 0,
             bottom: 0,
             child: AppImage(
-              asset: 'assets/images/Golden Sunset Over the Pyramids.png',
+              asset: 'assets/images/Golden Sunset Over the Pyramids.webp',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               cacheWidth: 1400,
             ),
           ),
           Positioned(
-            left: -108,
+            left: 0,
             right: 0,
             top: 0,
             bottom: 0,
@@ -552,21 +552,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _districts(BuildContext context, Color text) {
     final all = [
       (
-        'assets/images/pyramids_2.jpg',
+        'assets/images/pyramids_2.webp',
         'Pyramids District',
         'Giza',
         ['Scenic Viewpoints', 'Mountains'],
         'giza-pyramids',
       ),
       (
-        'assets/images/onboarding_egypt_heritage.jpg',
+        'assets/images/onboarding_egypt_heritage.webp',
         'Pharaohs Land',
         'Luxor',
         ['Temples', 'Homestays'],
         'luxor-history',
       ),
       (
-        'assets/images/red_sea.jpg',
+        'assets/images/red_sea.webp',
         'Red Sea Coast',
         'Hurghada',
         ['Lakes', 'Trekking'],
@@ -799,19 +799,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _trending(BuildContext context, Color text) {
     final all = [
       (
-        'assets/images/onboarding_egypt_heritage.jpg',
+        'assets/images/onboarding_egypt_heritage.webp',
         'Luxor Temple',
         ['Temples', 'Winter'],
         'luxor-history',
       ),
       (
-        'assets/images/siwa.jpg',
+        'assets/images/siwa.webp',
         'Siwa Oasis',
         ['Adventure', 'Summer'],
         'siwa-oasis',
       ),
       (
-        'assets/images/dahab.jpg',
+        'assets/images/dahab.webp',
         'Dahab Lagoon',
         ['Scenic Viewpoints', 'Lakes'],
         'dahab-adventure',

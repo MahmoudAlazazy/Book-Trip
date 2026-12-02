@@ -16,17 +16,17 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   static const _pages = [
     (
-      'assets/images/onboarding_bg_egypt.png',
+      'assets/images/onboarding_bg_egypt.webp',
       'Explore Egypt\nLike Never Before',
       'Discover amazing trips and\ncreate unforgettable memories',
     ),
     (
-      'assets/images/onboarding_bg_dahab.png',
+      'assets/images/onboarding_bg_dahab.webp',
       'Discover Dahab\nYour Way',
       'Relax by the sea and\nexperience unforgettable adventures',
     ),
     (
-      'assets/images/onboarding_bg_temple.png',
+      'assets/images/onboarding_bg_temple.webp',
       'Live Egypt\nLike Never Before',
       'Explore unique places and\ncreate memories that last forever',
     ),

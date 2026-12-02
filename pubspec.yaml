@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+3
+version: 1.0.0+5
 
 environment:
   sdk: ^3.13.7
@@ -76,42 +76,42 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/Golden Sunset Over the Pyramids.png
+    - assets/images/Golden Sunset Over the Pyramids.webp
     - assets/images/phara_trip_splash.png
     - assets/images/pharatrip_egyptian_logo.png
     - assets/images/شعار فرحتريب بطابع مصري.png
-    - assets/images/onboarding_egypt_collage.png
-    - assets/images/onboarding_egypt_heritage.jpg
-    - assets/images/onboarding_egypt_culture.jpg
-    - assets/images/login_background.png
-    - assets/images/login_background_islamic.png
+    - assets/images/onboarding_egypt_collage.webp
+    - assets/images/onboarding_egypt_heritage.webp
+    - assets/images/onboarding_egypt_culture.webp
+    - assets/images/login_background.webp
+    - assets/images/login_background_islamic.webp
     - assets/images/google_logo.svg
     - assets/images/apple_logo.svg
-    - assets/images/verify_phone_background.png
-    - assets/images/reset_password_background.png
-    - assets/images/seat_layout.png
-    - assets/images/booking_success_background.png
-    - assets/images/onboarding_bg_egypt.png
-    - assets/images/onboarding_bg_dahab.png
-    - assets/images/onboarding_bg_temple.png
-    - assets/images/pyramids.jpg
-    - assets/images/dahab.jpg
-    - assets/images/siwa.jpg
-    - assets/images/luxor.jpg
-    - assets/images/red_sea.jpg
-    - assets/images/pyramids_2.jpg
-    - assets/images/pyramids_3.jpg
-    - assets/images/siwa_2.jpg
-    - assets/images/hurghada_2.jpg
-    - assets/images/karnak_2.jpg
-    - assets/images/karnak_3.jpg
+    - assets/images/verify_phone_background.webp
+    - assets/images/reset_password_background.webp
+    - assets/images/seat_layout.webp
+    - assets/images/booking_success_background.webp
+    - assets/images/onboarding_bg_egypt.webp
+    - assets/images/onboarding_bg_dahab.webp
+    - assets/images/onboarding_bg_temple.webp
+    - assets/images/pyramids.webp
+    - assets/images/dahab.webp
+    - assets/images/siwa.webp
+    - assets/images/luxor.webp
+    - assets/images/red_sea.webp
+    - assets/images/pyramids_2.webp
+    - assets/images/pyramids_3.webp
+    - assets/images/siwa_2.webp
+    - assets/images/hurghada_2.webp
+    - assets/images/karnak_2.webp
+    - assets/images/karnak_3.webp
     - assets/images/Modern Airplane Seat Icon.png
     - assets/images/أفق مصر_ الأهرامات والمساجد والطائرة.webp
-    - assets/images/حافلة سياحية فاخرة على الطريق.png
+    - assets/images/حافلة سياحية فاخرة على الطريق.webp
     - assets/images/خلفية سفر عصرية بخريطة وطائرة.webp
-    - assets/images/رحلة فاخرة عبر معالم مصر.png
+    - assets/images/رحلة فاخرة عبر معالم مصر.webp
     - assets/images/منظر مصري حالِم_ الأهرامات وأبو الهول.webp
-    - assets/images/logo.png
+    - assets/images/logo2.webp
 
 flutter_launcher_icons:
   android: true
@@ -122,35 +122,35 @@ flutter_launcher_icons:
   remove_alpha_ios: true
 
   assets:
-    - assets/images/Golden Sunset Over the Pyramids.png
+    - assets/images/Golden Sunset Over the Pyramids.webp
     - assets/images/phara_trip_splash.png
-    - assets/images/onboarding_egypt_collage.png
-    - assets/images/onboarding_egypt_heritage.jpg
-    - assets/images/onboarding_egypt_culture.jpg
-    - assets/images/login_background.png
-    - assets/images/login_background_islamic.png
+    - assets/images/onboarding_egypt_collage.webp
+    - assets/images/onboarding_egypt_heritage.webp
+    - assets/images/onboarding_egypt_culture.webp
+    - assets/images/login_background.webp
+    - assets/images/login_background_islamic.webp
     - assets/images/google_logo.svg
     - assets/images/apple_logo.svg
-    - assets/images/حافلة سياحية فاخرة على الطريق.png
-    - assets/images/verify_phone_background.png
-    - assets/images/reset_password_background.png
-    - assets/images/seat_layout.png
-    - assets/images/booking_success_background.png
-    - assets/images/onboarding_bg_egypt.png
-    - assets/images/onboarding_bg_dahab.png
-    - assets/images/onboarding_bg_temple.png
-    - assets/images/pyramids.jpg
-    - assets/images/dahab.jpg
-    - assets/images/siwa.jpg
-    - assets/images/luxor.jpg
-    - assets/images/red_sea.jpg
-    - assets/images/pyramids_2.jpg
-    - assets/images/pyramids_3.jpg
-    - assets/images/siwa_2.jpg
-    - assets/images/hurghada_2.jpg
-    - assets/images/karnak_2.jpg
-    - assets/images/karnak_3.jpg
-    - assets/images/logo.png
+    - assets/images/حافلة سياحية فاخرة على الطريق.webp
+    - assets/images/verify_phone_background.webp
+    - assets/images/reset_password_background.webp
+    - assets/images/seat_layout.webp
+    - assets/images/booking_success_background.webp
+    - assets/images/onboarding_bg_egypt.webp
+    - assets/images/onboarding_bg_dahab.webp
+    - assets/images/onboarding_bg_temple.webp
+    - assets/images/pyramids.webp
+    - assets/images/dahab.webp
+    - assets/images/siwa.webp
+    - assets/images/luxor.webp
+    - assets/images/red_sea.webp
+    - assets/images/pyramids_2.webp
+    - assets/images/pyramids_3.webp
+    - assets/images/siwa_2.webp
+    - assets/images/hurghada_2.webp
+    - assets/images/karnak_2.webp
+    - assets/images/karnak_3.webp
+    - assets/images/logo2.webp
 
   # To add assets to your application, add an assets section, like this:
   # assets:

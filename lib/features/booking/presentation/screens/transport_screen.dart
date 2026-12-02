@@ -24,7 +24,7 @@ class _TransportScreenState extends State<TransportScreen> {
       '45 Seats',
       750,
       Icons.directions_bus_rounded,
-      'assets/images/onboarding_egypt_collage.png',
+      'assets/images/onboarding_egypt_collage.webp',
     ),
     _TransportOption(
       'Minibus',
@@ -32,7 +32,7 @@ class _TransportScreenState extends State<TransportScreen> {
       '25 Seats',
       600,
       Icons.airport_shuttle_rounded,
-      'assets/images/onboarding_egypt_heritage.jpg',
+      'assets/images/onboarding_egypt_heritage.webp',
     ),
     _TransportOption(
       'Van',
@@ -40,7 +40,7 @@ class _TransportScreenState extends State<TransportScreen> {
       '14 Seats',
       400,
       Icons.local_shipping_rounded,
-      'assets/images/onboarding_egypt_culture.jpg',
+      'assets/images/onboarding_egypt_culture.webp',
     ),
   ];
 

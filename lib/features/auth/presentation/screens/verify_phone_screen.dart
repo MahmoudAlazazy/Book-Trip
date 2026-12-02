@@ -74,7 +74,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
         children: [
           Positioned.fill(
             child: Image.asset(
-              'assets/images/verify_phone_background.png',
+              'assets/images/verify_phone_background.webp',
               fit: BoxFit.cover,
               width: double.infinity,
               height: double.infinity,

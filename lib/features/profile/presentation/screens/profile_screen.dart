@@ -70,7 +70,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               const SizedBox(height: 10),
               _tripCard(
                 context,
-                'assets/images/dahab.jpg',
+                'assets/images/dahab.webp',
                 'Upcoming',
                 'Dahab & Red Sea',
                 '15 Jul - 20 Jul · 5 Days',
@@ -88,7 +88,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 children: [
                   Expanded(
                     child: _pastTrip(
-                      'assets/images/onboarding_bg_temple.png',
+                      'assets/images/onboarding_bg_temple.webp',
                       'Luxor Valley',
                       'Upper Egypt',
                       text,
@@ -97,7 +97,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _pastTrip(
-                      'assets/images/siwa.jpg',
+                      'assets/images/siwa.webp',
                       'Siwa Oasis',
                       'Matrouh',
                       text,
@@ -224,7 +224,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     ),
     child: const CircleAvatar(
       radius: 62,
-      backgroundImage: AssetImage('assets/images/onboarding_egypt_culture.jpg'),
+      backgroundImage: AssetImage('assets/images/onboarding_egypt_culture.webp'),
     ),
   );
   Widget _stat(String value, String label, Color color) => Column(

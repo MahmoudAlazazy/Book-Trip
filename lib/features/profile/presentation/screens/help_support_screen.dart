@@ -311,7 +311,7 @@ Widget _wideSupportChat(BuildContext context, _SupportChatScreenState state) {
                   children: [
                     const CircleAvatar(
                       backgroundImage: AssetImage(
-                        'assets/images/onboarding_egypt_culture.jpg',
+                        'assets/images/onboarding_egypt_culture.webp',
                       ),
                     ),
                     Expanded(

@@ -1,4 +1,4 @@
-package com.example.bookhotel
+package com.book.trip
 
 import io.flutter.embedding.android.FlutterActivity
 

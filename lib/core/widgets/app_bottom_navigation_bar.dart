@@ -71,28 +71,31 @@ class _AppNavigationBodyState extends State<AppNavigationBody> {
   Widget build(BuildContext context) {
     final navigation = MediaQuery.sizeOf(context).width < 900
         ? widget.child
-        : Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        : Stack(
+            fit: StackFit.expand,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 550),
-                curve: Curves.easeInOutCubic,
+              widget.child,
+              Align(
                 alignment: Alignment.centerLeft,
-                width: sidebarExpanded ? 280 : 108,
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  removeBottom: true,
-                  child: _GlassTripSidebar(
-                    selectedIndex: widget.selectedIndex,
-                    onExpandedChanged: (value) => setState(() {
-                      sidebarExpanded = value;
-                      rememberedSidebarExpanded = value;
-                    }),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 550),
+                  curve: Curves.easeInOutCubic,
+                  alignment: Alignment.centerLeft,
+                  width: sidebarExpanded ? 280 : 108,
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeTop: true,
+                    removeBottom: true,
+                    child: _GlassTripSidebar(
+                      selectedIndex: widget.selectedIndex,
+                      onExpandedChanged: (value) => setState(() {
+                        sidebarExpanded = value;
+                        rememberedSidebarExpanded = value;
+                      }),
+                    ),
                   ),
                 ),
               ),
-              Expanded(child: widget.child),
             ],
           );
     if (widget.backgroundImage == null) return navigation;
@@ -906,7 +909,7 @@ class _GlassTripSidebarState extends ConsumerState<_GlassTripSidebar> {
 
   Widget _avatar() => const CircleAvatar(
     radius: 17,
-    backgroundImage: AssetImage('assets/images/onboarding_egypt_culture.jpg'),
+    backgroundImage: AssetImage('assets/images/onboarding_egypt_culture.webp'),
   );
 }
 

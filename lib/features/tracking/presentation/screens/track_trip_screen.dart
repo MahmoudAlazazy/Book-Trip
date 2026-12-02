@@ -126,7 +126,7 @@ class TrackTripScreen extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(9),
                       child: Image.asset(
-                        'assets/images/حافلة سياحية فاخرة على الطريق.png',
+                        'assets/images/حافلة سياحية فاخرة على الطريق.webp',
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -272,7 +272,7 @@ class _BusMarker extends StatelessWidget {
     child: ClipRRect(
       borderRadius: BorderRadius.circular(9),
       child: Image.asset(
-        'assets/images/حافلة سياحية فاخرة على الطريق.png',
+        'assets/images/حافلة سياحية فاخرة على الطريق.webp',
         fit: BoxFit.cover,
       ),
     ),

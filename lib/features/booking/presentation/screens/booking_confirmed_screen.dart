@@ -25,7 +25,7 @@ class BookingConfirmedScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'assets/images/booking_success_background.png',
+            'assets/images/booking_success_background.webp',
             fit: BoxFit.cover,
           ),
           SafeArea(
