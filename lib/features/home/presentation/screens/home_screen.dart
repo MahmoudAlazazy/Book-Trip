@@ -381,6 +381,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Widget _hero(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
+    final desktopContentInset = width >= 900 ? 126.0 : 18.0;
     final height = width >= AppBreakpoints.desktop
         ? 420.0
         : (width * .62).clamp(225.0, 340.0);
@@ -422,7 +423,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           Positioned(
             top: 42,
-            left: 18,
+            left: desktopContentInset,
             child: Material(
               color: Colors.white.withValues(alpha: .92),
               shape: const CircleBorder(),
@@ -475,7 +476,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
           Positioned(
-            left: isArabic ? null : 20,
+            left: isArabic ? null : desktopContentInset,
             right: isArabic ? 20 : null,
             bottom: height * .23,
             child: Column(
