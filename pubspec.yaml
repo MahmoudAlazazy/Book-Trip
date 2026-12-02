@@ -111,7 +111,6 @@ flutter:
     - assets/images/خلفية سفر عصرية بخريطة وطائرة.webp
     - assets/images/رحلة فاخرة عبر معالم مصر.webp
     - assets/images/منظر مصري حالِم_ الأهرامات وأبو الهول.webp
-    - assets/images/logo2.webp
 
 flutter_launcher_icons:
   android: true
@@ -150,7 +149,6 @@ flutter_launcher_icons:
     - assets/images/hurghada_2.webp
     - assets/images/karnak_2.webp
     - assets/images/karnak_3.webp
-    - assets/images/logo2.webp
 
   # To add assets to your application, add an assets section, like this:
   # assets:
