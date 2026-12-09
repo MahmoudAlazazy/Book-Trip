@@ -64,38 +64,14 @@ class AppNavigationBody extends StatefulWidget {
 }
 
 class _AppNavigationBodyState extends State<AppNavigationBody> {
-  static bool rememberedSidebarExpanded = false;
-  bool sidebarExpanded = rememberedSidebarExpanded;
-
   @override
   Widget build(BuildContext context) {
     final navigation = MediaQuery.sizeOf(context).width < 900
         ? widget.child
-        : Stack(
-            fit: StackFit.expand,
+        : Column(
             children: [
-              widget.child,
-              Align(
-                alignment: Alignment.centerLeft,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 550),
-                  curve: Curves.easeInOutCubic,
-                  alignment: Alignment.centerLeft,
-                  width: sidebarExpanded ? 280 : 108,
-                  child: MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    removeBottom: true,
-                    child: _GlassTripSidebar(
-                      selectedIndex: widget.selectedIndex,
-                      onExpandedChanged: (value) => setState(() {
-                        sidebarExpanded = value;
-                        rememberedSidebarExpanded = value;
-                      }),
-                    ),
-                  ),
-                ),
-              ),
+              _TopNavigationBar(selectedIndex: widget.selectedIndex),
+              Expanded(child: widget.child),
             ],
           );
     if (widget.backgroundImage == null) return navigation;
@@ -117,6 +93,122 @@ class AppWebNavigationShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => child;
+}
+
+/// Desktop navigation: a slim, transparent app bar inspired by the travel
+/// reference instead of a permanent left rail.
+class _TopNavigationBar extends ConsumerWidget {
+  const _TopNavigationBar({required this.selectedIndex});
+  final int selectedIndex;
+
+  static const _links = [
+    ('Home', AppRoutes.home),
+    ('Explore', AppRoutes.explore),
+    ('My Trips', AppRoutes.myTrips),
+    ('Saved', AppRoutes.favorites),
+    ('Support', AppRoutes.supportChat),
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final currentPath = appRouter.routerDelegate.currentConfiguration.uri.path;
+    final foreground = dark ? Colors.white : const Color(0xff10233f);
+    final muted = dark ? Colors.white70 : const Color(0xff52657d);
+    return Material(
+      color: dark ? const Color(0xaa07152f) : const Color(0xeef8fbfd),
+      elevation: 8,
+      shadowColor: Colors.black.withValues(alpha: .16),
+      child: SafeArea(
+        bottom: false,
+        child: SizedBox(
+          height: 74,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 28),
+            child: Row(
+              children: [
+                InkWell(
+                  onTap: () => context.go(AppRoutes.home),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/images/pharatrip_egyptian_logo.png',
+                        width: 42,
+                        height: 42,
+                      ),
+                      const SizedBox(width: 9),
+                      Text(
+                        'PHARATRIP',
+                        style: TextStyle(
+                          color: foreground,
+                          fontSize: 14,
+                          letterSpacing: 2.2,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                for (final link in _links)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 9),
+                    child: InkWell(
+                      onTap: () => context.go(link.$2),
+                      borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 12,
+                        ),
+                        child: Text(
+                          context.tr(link.$1),
+                          style: TextStyle(
+                            color: currentPath == link.$2 ? foreground : muted,
+                            fontSize: 11,
+                            fontWeight: currentPath == link.$2
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            letterSpacing: .4,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                const Spacer(),
+                IconButton(
+                  tooltip: dark
+                      ? 'Switch to light mode'
+                      : 'Switch to dark mode',
+                  onPressed: () => ref
+                      .read(themeModeProvider.notifier)
+                      .setThemeMode(dark ? ThemeMode.light : ThemeMode.dark),
+                  icon: Icon(
+                    dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                    color: muted,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                InkWell(
+                  onTap: () => context.go(AppRoutes.profile),
+                  borderRadius: BorderRadius.circular(24),
+                  child: const CircleAvatar(
+                    radius: 18,
+                    backgroundImage: AssetImage(
+                      'assets/images/onboarding_egypt_culture.webp',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 // ===========================================================================
