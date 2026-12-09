@@ -11,6 +11,7 @@ import '../auth/auth_session.dart';
 import '../localization/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/theme_controller.dart';
+import '../../features/notifications/presentation/providers/notifications_provider.dart';
 
 class AppBottomNavigationBar extends StatelessWidget {
   const AppBottomNavigationBar({required this.selectedIndex, super.key});
@@ -66,12 +67,24 @@ class AppNavigationBody extends StatefulWidget {
 class _AppNavigationBodyState extends State<AppNavigationBody> {
   @override
   Widget build(BuildContext context) {
+    final isHome =
+        appRouter.routerDelegate.currentConfiguration.uri.path ==
+        AppRoutes.home;
     final navigation = MediaQuery.sizeOf(context).width < 900
         ? widget.child
-        : Column(
+        : Stack(
+            fit: StackFit.expand,
             children: [
-              _TopNavigationBar(selectedIndex: widget.selectedIndex),
-              Expanded(child: widget.child),
+              Padding(
+                padding: EdgeInsets.only(top: isHome ? 0 : 82),
+                child: widget.child,
+              ),
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: _TopNavigationBar(selectedIndex: widget.selectedIndex),
+              ),
             ],
           );
     if (widget.backgroundImage == null) return navigation;
@@ -112,13 +125,12 @@ class _TopNavigationBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final unreadCount = ref.watch(unreadNotificationsProvider);
     final currentPath = appRouter.routerDelegate.currentConfiguration.uri.path;
     final foreground = dark ? Colors.white : const Color(0xff10233f);
     final muted = dark ? Colors.white70 : const Color(0xff52657d);
     return Material(
-      color: dark ? const Color(0xaa07152f) : const Color(0xeef8fbfd),
-      elevation: 8,
-      shadowColor: Colors.black.withValues(alpha: .16),
+      color: Colors.transparent,
       child: SafeArea(
         bottom: false,
         child: SizedBox(
@@ -178,6 +190,46 @@ class _TopNavigationBar extends ConsumerWidget {
                     ),
                   ),
                 const Spacer(),
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    IconButton(
+                      tooltip: 'Notifications',
+                      onPressed: () => context.push(AppRoutes.notifications),
+                      icon: Icon(
+                        Icons.notifications_none_rounded,
+                        color: muted,
+                        size: 21,
+                      ),
+                    ),
+                    if (unreadCount > 0)
+                      Positioned(
+                        top: 2,
+                        right: 2,
+                        child: Container(
+                          constraints: const BoxConstraints(
+                            minWidth: 16,
+                            minHeight: 16,
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.redAccent,
+                            border: Border.all(color: Colors.white, width: 1),
+                            shape: BoxShape.circle,
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            unreadCount > 99 ? '99+' : '$unreadCount',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
                 IconButton(
                   tooltip: dark
                       ? 'Switch to light mode'

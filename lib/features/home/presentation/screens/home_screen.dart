@@ -5,11 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/localization/app_localizations.dart';
-import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_bottom_navigation_bar.dart';
 import '../../../../core/widgets/responsive_layout.dart';
-import '../../../notifications/presentation/providers/notifications_provider.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -385,7 +383,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final height = width >= AppBreakpoints.desktop
         ? 420.0
         : (width * .62).clamp(225.0, 340.0);
-    final unreadCount = ref.watch(unreadNotificationsProvider);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return SizedBox(
       height: height,
@@ -402,7 +399,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             child: AppImage(
               asset: 'assets/images/Golden Sunset Over the Pyramids.webp',
               fit: BoxFit.cover,
-              alignment: Alignment.center,
+              alignment: Alignment.topCenter,
               cacheWidth: 1400,
             ),
           ),
@@ -418,60 +415,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   end: Alignment.bottomCenter,
                   colors: [Colors.transparent, Color(0xBB000000)],
                 ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 42,
-            left: desktopContentInset,
-            child: Material(
-              color: Colors.white.withValues(alpha: .92),
-              shape: const CircleBorder(),
-              elevation: 3,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  IconButton(
-                    tooltip: 'Notifications',
-                    onPressed: () => context.push(AppRoutes.notifications),
-                    constraints: const BoxConstraints.tightFor(
-                      width: 40,
-                      height: 40,
-                    ),
-                    padding: EdgeInsets.zero,
-                    icon: const Icon(
-                      Icons.notifications_none_rounded,
-                      color: AppColors.darkTeal,
-                      size: 21,
-                    ),
-                  ),
-                  if (unreadCount > 0)
-                    Positioned(
-                      top: -4,
-                      left: -4,
-                      child: Container(
-                        constraints: const BoxConstraints(
-                          minWidth: 16,
-                          minHeight: 16,
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.redAccent,
-                          border: Border.all(color: Colors.white, width: 1),
-                          shape: BoxShape.circle,
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          unreadCount > 99 ? '99+' : '$unreadCount',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 8,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
               ),
             ),
           ),

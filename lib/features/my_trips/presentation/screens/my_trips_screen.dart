@@ -17,13 +17,6 @@ class MyTripsScreen extends StatefulWidget {
 
 class _MyTripsScreenState extends State<MyTripsScreen> {
   int _selectedTab = 0;
-  final ScrollController _tripsScrollController = ScrollController();
-
-  @override
-  void dispose() {
-    _tripsScrollController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +29,7 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
           top: false,
           child: ResponsiveContent(
             child: ListView(
-              controller: _tripsScrollController,
-              padding: const EdgeInsets.fromLTRB(16, 22, 16, 20),
+              padding: EdgeInsets.fromLTRB(16, 22, 16, 20),
               children: [
                 Text(
                   context.tr('My Egyptian Trips'),
@@ -100,42 +92,46 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
                 ),
                 const SizedBox(height: 16),
                 if (_selectedTab == 0)
-                  AnimatedBuilder(
-                    animation: _tripsScrollController,
-                    builder: (context, _) => Column(
-                      children: TripCatalog.all.asMap().entries.map((entry) {
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final webGrid = constraints.maxWidth >= 700;
+                      final cards = TripCatalog.all.asMap().entries.map((
+                        entry,
+                      ) {
                         final trip = entry.value;
                         final startDate = DateTime.now().add(
                           Duration(days: entry.key == 0 ? -1 : entry.key * 7),
                         );
-                        final cardCenter = entry.key * 170.0 + 82;
-                        final viewportCenter =
-                            MediaQuery.sizeOf(context).height / 2;
-                        final distance =
-                            (cardCenter -
-                                    _tripsScrollController.offset -
-                                    viewportCenter)
-                                .abs();
-                        final focus = (1 - distance / viewportCenter).clamp(
-                          0.0,
-                          1.0,
+                        final card = _UpcomingTripCard(
+                          id: trip.id,
+                          title: trip.title,
+                          date: '${trip.duration} · ${trip.location}',
+                          image: trip.image,
+                          startDate: startDate,
                         );
-                        final isCentered = focus > .72;
-                        return Transform.scale(
-                          scale: isCentered ? 1.04 : 1.0,
-                          child: Padding(
+                        if (webGrid) {
+                          return Padding(
                             padding: const EdgeInsets.only(bottom: 14),
-                            child: _UpcomingTripCard(
-                              id: trip.id,
-                              title: trip.title,
-                              date: '${trip.duration} · ${trip.location}',
-                              image: trip.image,
-                              startDate: startDate,
-                            ),
-                          ),
+                            child: card,
+                          );
+                        }
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: card,
                         );
-                      }).toList(),
-                    ),
+                      }).toList();
+                      return webGrid
+                          ? GridView.count(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 14,
+                              mainAxisExtent: 220,
+                              children: cards,
+                            )
+                          : Column(children: cards);
+                    },
                   )
                 else
                   _EmptyTrips(
@@ -179,107 +175,105 @@ class _UpcomingTripCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         onTap: () => context.push('/trip/$id'),
         child: SizedBox(
-          height: 170,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                child: ClipPath(
-                  clipper: _MyTripImageClipper(),
-                  child: AppImage(asset: image),
+          height: MediaQuery.sizeOf(context).width >= 900 ? 220 : 170,
+          child: LayoutBuilder(
+            builder: (context, constraints) => Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: ClipPath(
+                    clipper: _MyTripImageClipper(),
+                    child: AppImage(asset: image),
+                  ),
                 ),
-              ),
-              Positioned(
-                left: MediaQuery.sizeOf(context).width >= 900
-                    ? MediaQuery.sizeOf(context).width * .42
-                    : (ResponsiveLayout.isTablet(context)
-                          ? 190
-                          : MediaQuery.sizeOf(context).width * .55),
-                right: MediaQuery.sizeOf(context).width >= 900 ? 28 : 4,
-                top: 18,
-                bottom: 12,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr(title),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: MediaQuery.sizeOf(context).width >= 900
-                            ? 26
-                            : 20,
-                        height: 1.05,
-                        fontWeight: FontWeight.w600,
-                        color: colors.onSurface,
+                Positioned(
+                  left: constraints.maxWidth * .62,
+                  right: 24,
+                  top: 18,
+                  bottom: 12,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.tr(title),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: MediaQuery.sizeOf(context).width >= 900
+                              ? 22
+                              : 20,
+                          height: 1.05,
+                          fontWeight: FontWeight.w600,
+                          color: colors.onSurface,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.calendar_today_outlined,
-                          size: 14,
-                          color: colors.primary,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          _formattedStartDate,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colors.onSurfaceVariant,
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.calendar_today_outlined,
+                            size: 14,
+                            color: colors.primary,
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      date
-                          .replaceAll('1 Day', context.tr('1 Day'))
-                          .replaceAll('2 Days', context.tr('2 Days'))
-                          .replaceAll('3 Days', context.tr('3 Days'))
-                          .replaceAll('4 Days', context.tr('4 Days'))
-                          .replaceAll('Giza', context.tr('Giza'))
-                          .replaceAll('Dahab', context.tr('Dahab'))
-                          .replaceAll('Siwa', context.tr('Siwa'))
-                          .replaceAll('Luxor', context.tr('Luxor'))
-                          .replaceAll('Hurghada', context.tr('Hurghada')),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: colors.onSurfaceVariant,
+                          const SizedBox(width: 5),
+                          Text(
+                            _formattedStartDate,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const Spacer(),
-                    SizedBox(
-                      height: 30,
-                      child: FilledButton(
-                        onPressed: () => _canTrack
-                            ? context.push('/track/booking-demo')
-                            : context.push('/trip/$id'),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size(0, 30),
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          backgroundColor: AppColors.teal,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                      const SizedBox(height: 5),
+                      Text(
+                        date
+                            .replaceAll('1 Day', context.tr('1 Day'))
+                            .replaceAll('2 Days', context.tr('2 Days'))
+                            .replaceAll('3 Days', context.tr('3 Days'))
+                            .replaceAll('4 Days', context.tr('4 Days'))
+                            .replaceAll('Giza', context.tr('Giza'))
+                            .replaceAll('Dahab', context.tr('Dahab'))
+                            .replaceAll('Siwa', context.tr('Siwa'))
+                            .replaceAll('Luxor', context.tr('Luxor'))
+                            .replaceAll('Hurghada', context.tr('Hurghada')),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: colors.onSurfaceVariant,
                         ),
-                        child: Text(
-                          context.tr(
-                            _canTrack ? 'Track Trip' : 'View itinerary',
+                      ),
+                      const Spacer(),
+                      SizedBox(
+                        height: 30,
+                        child: FilledButton(
+                          onPressed: () => _canTrack
+                              ? context.push('/track/booking-demo')
+                              : context.push('/trip/$id'),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size(0, 30),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            backgroundColor: AppColors.teal,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                           ),
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
+                          child: Text(
+                            context.tr(
+                              _canTrack ? 'Track Trip' : 'View itinerary',
+                            ),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
