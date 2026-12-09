@@ -170,8 +170,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     value: x == 'Select All'
                                         ? options.length == filterOptions.length
                                         : options.contains(x),
-                                    activeColor: AppColors.teal,
-                                    checkColor: Colors.white,
+                                    activeColor: dark
+                                        ? Colors.white
+                                        : AppColors.teal,
+                                    checkColor: dark
+                                        ? AppColors.darkTeal
+                                        : Colors.white,
                                     side: BorderSide(
                                       color: dark
                                           ? Colors.white70

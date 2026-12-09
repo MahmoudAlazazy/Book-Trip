@@ -51,11 +51,11 @@ abstract final class AppTheme {
     brightness: Brightness.dark,
     scaffoldBackgroundColor: Colors.black,
     colorScheme: const ColorScheme.dark(
-      primary: Color(0xFFF4E3B2),
+      primary: Colors.white,
       secondary: Color(0xFF6B707A),
       surface: Colors.black,
       surfaceContainerHighest: Color(0xFF000000),
-      onSurface: Color(0xFFF4E3B2),
+      onSurface: Colors.white,
     ),
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(
@@ -69,12 +69,12 @@ abstract final class AppTheme {
       ),
     ),
     textTheme: ThemeData.dark().textTheme.apply(
-      bodyColor: const Color(0xFFF4E3B2),
-      displayColor: const Color(0xFFF4E3B2),
+      bodyColor: Colors.white,
+      displayColor: Colors.white,
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.black,
-      foregroundColor: Color(0xFFF4E3B2),
+      foregroundColor: Colors.white,
       elevation: 0,
     ),
     navigationBarTheme: NavigationBarThemeData(
