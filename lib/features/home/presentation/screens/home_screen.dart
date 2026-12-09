@@ -60,13 +60,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       builder: (sheetContext) => StatefulBuilder(
         builder: (context, setSheetState) {
           final filterOptions = filterGroups[selectedCategory]!;
+          final dark = Theme.of(context).brightness == Brightness.dark;
+          final surface = dark ? const Color(0xFF101918) : Colors.white;
+          final primaryText = dark ? Colors.white : const Color(0xFF17232A);
+          final secondaryText = dark ? Colors.white70 : Colors.black87;
+          final divider = dark ? Colors.white24 : const Color(0xFFD6D6D6);
           return Container(
             height: MediaQuery.sizeOf(context).height * .72,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              border: Border.fromBorderSide(
-                BorderSide(color: Color(0xFFD6D6D6)),
-              ),
+            decoration: BoxDecoration(
+              color: surface,
+              border: Border.fromBorderSide(BorderSide(color: divider)),
               borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
             ),
             padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
@@ -95,7 +98,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: surface,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
@@ -135,7 +138,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                                     : FontWeight.w600,
                                                 color: selectedCategory == x
                                                     ? AppColors.teal
-                                                    : Colors.black87,
+                                                    : secondaryText,
                                               ),
                                             ),
                                           ),
@@ -159,12 +162,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     ),
                                     title: Text(
                                       context.tr(x),
-                                      style: const TextStyle(fontSize: 10),
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        color: primaryText,
+                                      ),
                                     ),
                                     value: x == 'Select All'
                                         ? options.length == filterOptions.length
                                         : options.contains(x),
                                     activeColor: AppColors.teal,
+                                    checkColor: Colors.white,
+                                    side: BorderSide(
+                                      color: dark
+                                          ? Colors.white70
+                                          : const Color(0xFFD6D6D6),
+                                    ),
                                     onChanged: (value) => setSheetState(() {
                                       if (x == 'Select All') {
                                         if (value == true) {
@@ -200,9 +212,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: OutlinedButton(
                         onPressed: () => Navigator.pop(sheetContext),
                         style: OutlinedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: AppColors.darkTeal,
-                          side: const BorderSide(color: Color(0xFFD6D6D6)),
+                          backgroundColor: surface,
+                          foregroundColor: dark
+                              ? Colors.white
+                              : AppColors.darkTeal,
+                          side: BorderSide(color: divider),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5),
                           ),
