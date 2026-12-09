@@ -252,120 +252,45 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: MediaQuery.removePadding(
             context: context,
             removeTop: true,
-            child: Column(
+            child: ListView(
+              padding: EdgeInsets.zero,
               children: [
                 _hero(context),
                 ResponsiveContent(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(2, 0, 2, 0),
+                    child: _searchAndCategories(context),
+                  ),
+                ),
+                ResponsiveContent(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(2, 0, 2, 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _search(context),
-                        const SizedBox(height: 15),
-                        Transform.translate(
-                          offset: const Offset(0, -15),
-                          child: SizedBox(
-                            height: 34,
-                            child: Row(
-                              children:
-                                  [
-                                    'Mountains',
-                                    'Homestays',
-                                    'Trekking',
-                                    'Camping',
-                                    'Temples',
-                                  ].map((x) {
-                                    final selected = _activeCategory == x;
-                                    return Expanded(
-                                      child: Padding(
-                                        padding: EdgeInsets.only(
-                                          right: x == 'Temples' ? 0 : 8,
-                                        ),
-                                        child: InkWell(
-                                          onTap: () => setState(
-                                            () => _activeCategory = selected
-                                                ? null
-                                                : x,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            18,
-                                          ),
-                                          child: Container(
-                                            width: double.infinity,
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 14,
-                                              vertical: 8,
-                                            ),
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              color: AppColors.teal,
-                                              border: Border.all(
-                                                color: selected
-                                                    ? Colors.white
-                                                    : AppColors.darkTeal,
-                                                width: selected ? 1.5 : 1,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(18),
-                                            ),
-                                            child: Text(
-                                              context.tr(x),
-                                              textAlign: TextAlign.center,
-                                              style: const TextStyle(
-                                                fontSize: 10,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.w800,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  }).toList(),
-                            ),
+                        Text(
+                          context.tr('District Explorer'),
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                            color: text,
                           ),
                         ),
+                        const SizedBox(height: 10),
+                        _districts(context, text),
+                        const SizedBox(height: 25),
+                        Text(
+                          context.tr('Trending Now'),
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                            color: text,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        _trending(context, text),
                       ],
                     ),
-                  ),
-                ),
-                Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    children: [
-                      ResponsiveContent(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(2, 0, 2, 20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                context.tr('District Explorer'),
-                                style: TextStyle(
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w800,
-                                  color: text,
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              _districts(context, text),
-                              const SizedBox(height: 25),
-                              Text(
-                                context.tr('Trending Now'),
-                                style: TextStyle(
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w800,
-                                  color: text,
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              _trending(context, text),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
                 ),
               ],
@@ -374,6 +299,72 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
       ),
       bottomNavigationBar: const AppBottomNavigationBar(selectedIndex: 0),
+    );
+  }
+
+  Widget _searchAndCategories(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _search(context),
+        const SizedBox(height: 15),
+        Transform.translate(
+          offset: const Offset(0, -15),
+          child: SizedBox(
+            height: 34,
+            child: Row(
+              children:
+                  [
+                    'Mountains',
+                    'Homestays',
+                    'Trekking',
+                    'Camping',
+                    'Temples',
+                  ].map((x) {
+                    final selected = _activeCategory == x;
+                    return Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.only(right: x == 'Temples' ? 0 : 8),
+                        child: InkWell(
+                          onTap: () => setState(
+                            () => _activeCategory = selected ? null : x,
+                          ),
+                          borderRadius: BorderRadius.circular(18),
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: AppColors.teal,
+                              border: Border.all(
+                                color: selected
+                                    ? Colors.white
+                                    : AppColors.darkTeal,
+                                width: selected ? 1.5 : 1,
+                              ),
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            child: Text(
+                              context.tr(x),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 10,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
